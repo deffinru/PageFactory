@@ -1,0 +1,118 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PageFactory.Registration"
+             MinimumHeightRequest="856"
+             MinimumWidthRequest="923">
+
+    <ScrollView>
+        <Grid>
+            <Image Source="welcome.jpg" Aspect="Fill"/>
+
+            <VerticalStackLayout>
+                <BoxView HeightRequest="40" BackgroundColor="#8AA55A"/>
+
+                <ScrollView>
+                    <VerticalStackLayout HorizontalOptions="Center" Spacing="0">
+                        <Label FontFamily="Roboto"
+                               FontAttributes="Bold"
+                               Margin="0, 40"
+                               Text="Фабрика страниц"
+                               FontSize="50"
+                               HorizontalOptions="Center"/>
+
+                        <Label FontFamily="Roboto"
+                               FontAttributes="Bold"
+                               Margin="0, 20"
+                               Text="Регистрация"
+                               FontSize="40"
+                               HorizontalOptions="Center"/>
+
+                        <Entry FontFamily="Roboto"
+                               WidthRequest="300" HeightRequest="40"
+                               TextColor="White" Background="#8AA55A"
+                               Margin="0, 10" x:Name="login"
+                               Placeholder="Логин"
+                               PlaceholderColor="#DCDCDC"/>
+
+                        <Entry FontFamily="Roboto"
+                               WidthRequest="300" HeightRequest="40"
+                               TextColor="White" Background="#8AA55A"
+                               Margin="0, 10" x:Name="email"
+                               Placeholder="Электронная почта"
+                               PlaceholderColor="#DCDCDC"
+                               Keyboard="Email"/>
+
+                        <Entry FontFamily="Roboto"
+                               WidthRequest="300" HeightRequest="40"
+                               TextColor="White" Background="#8AA55A"
+                               Margin="0, 10" x:Name="name"
+                               Placeholder="Имя"
+                               PlaceholderColor="#DCDCDC"/>
+
+                        <Entry FontFamily="Roboto"
+                               WidthRequest="300" HeightRequest="40"
+                               TextColor="White" Background="#8AA55A"
+                               Margin="0, 10" x:Name="lastname"
+                               Placeholder="Фамилия"
+                               PlaceholderColor="#DCDCDC"/>
+
+                        <Entry FontFamily="Roboto"
+                               WidthRequest="300" HeightRequest="40"
+                               TextColor="White" Background="#8AA55A"
+                               Margin="0, 10" x:Name="surname"
+                               Placeholder="Отчество"
+                               PlaceholderColor="#DCDCDC"/>
+
+                        <Entry FontFamily="Roboto"
+                               WidthRequest="300" HeightRequest="40"
+                               TextColor="White" Background="#8AA55A"
+                               Margin="0, 10" x:Name="password"
+                               Placeholder="Пароль"
+                               IsPassword="True"
+                               PlaceholderColor="#DCDCDC"/>
+
+                        <Entry FontFamily="Roboto"
+                               WidthRequest="300" HeightRequest="40"
+                               TextColor="White" Background="#8AA55A"
+                               Margin="0, 10" x:Name="password_two"
+                               Placeholder="Повторите пароль"
+                               IsPassword="True"
+                               PlaceholderColor="#DCDCDC"/>
+
+                        <Button FontFamily="Roboto"
+                                FontAttributes="Bold"
+                                WidthRequest="300" HeightRequest="40"
+                                TextColor="White"
+                                Margin="0, 10, 0, 30"
+                                x:Name="CounterBtn"
+                                Text="Зарегистрироваться"
+                                Clicked="OnRegisterClicked"
+                                BackgroundColor="#8AA55A"
+                                CornerRadius="20"/>
+
+                        <HorizontalStackLayout HorizontalOptions="Center"
+                                               Margin="0, 5, 0, 30"
+                                               Spacing="10">
+                            <Label FontFamily="Roboto"
+                                   Text="Уже есть аккаунт?"
+                                   VerticalOptions="Center"
+                                   TextColor="White"
+                                   FontSize="14"/>
+                            <Button FontFamily="Roboto"
+                                    Text="Войти"
+                                    FontSize="14"
+                                    TextColor="White"
+                                    BackgroundColor="#8AA55A"
+                                    CornerRadius="20"
+                                    HeightRequest="36"
+                                    WidthRequest="90"
+                                    Padding="0"
+                                    Clicked="OnLoginClicked"/>
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </ScrollView>
+            </VerticalStackLayout>
+        </Grid>
+    </ScrollView>
+</ContentPage>

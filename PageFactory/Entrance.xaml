@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PageFactory.Entrance"
+             MinimumHeightRequest="856"
+             MinimumWidthRequest="923">
+
+    <Grid>
+        <Image Source="welcome.jpg" Aspect="Fill"/>
+        <StackLayout>
+            <StackLayout HeightRequest="40" Background="#8AA55A"/>
+
+            <VerticalStackLayout HorizontalOptions="Center">
+
+                <Label FontAttributes="Bold" Margin="0, 60" Text="Фабрика страниц" FontSize="50" HorizontalOptions="Center"/>
+                <Label FontAttributes="Bold" Margin="0, 30" Text="Вход" FontSize="40" HorizontalOptions="Center"/>
+
+                <Entry FontFamily="Roboto" 
+                       WidthRequest="300" 
+                       HeightRequest="40" 
+                       TextColor="White" 
+                       Background="#8AA55A" 
+                       Margin="0, 10" 
+                       x:Name="login" 
+                       Placeholder="Логин" 
+                       PlaceholderColor="#DCDCDC"/>
+
+                <Entry FontFamily="Roboto" 
+                       WidthRequest="300" 
+                       HeightRequest="40" 
+                       TextColor="White" 
+                       Background="#8AA55A" 
+                       Margin="0, 10" 
+                       x:Name="password" 
+                       Placeholder="Пароль" 
+                       IsPassword="True" 
+                       PlaceholderColor="#DCDCDC"/>
+
+                <Button FontFamily="Roboto" 
+                       FontAttributes="Bold" 
+                       WidthRequest="300" 
+                       HeightRequest="40" 
+                       TextColor="White" 
+                       Margin="0, 10" 
+                       x:Name="CounterBtn" 
+                       Text="Войти" 
+                       Clicked="OnCounterClicked" 
+                       BackgroundColor="#8AA55A" 
+                       CornerRadius="20"/>
+
+                <HorizontalStackLayout HorizontalOptions="Center" 
+                       Margin="0, 5, 0, 30" 
+                       Spacing="10">
+                    <Label FontFamily="Roboto"
+                       Text="Ещё нет аккаунта?"
+                       VerticalOptions="Center"
+                       TextColor="White"
+                       FontSize="14"/>
+                    <Button FontFamily="Roboto"
+                        Text="Зарегистрироваться"
+                        FontSize="14"
+                        TextColor="White"
+                        BackgroundColor="#8AA55A"
+                        CornerRadius="20"
+                        HeightRequest="36"
+                        WidthRequest="170"
+                        Padding="0"
+                        Clicked="OnRegisterClicked"/>
+                </HorizontalStackLayout>
+
+                <!-- Ссылка на регистрацию>
+                <Label FontFamily="Roboto" 
+                       Margin="0, 20">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="Нет аккаунта? " />
+                            <Span Text="Зарегистрироваться" 
+                                  TextColor="#8AA55A"
+                                  FontAttributes="Bold">
+                                <Span.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnRegisterTapped" />
+                                </Span.GestureRecognizers>
+                            </Span>
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label-->
+
+            </VerticalStackLayout>
+        </StackLayout>
+    </Grid>
+</ContentPage>

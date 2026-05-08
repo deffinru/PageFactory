@@ -1,0 +1,95 @@
+is_global = true
+build_property.TargetFramework = net9.0-windows10.0.19041.0
+build_property.TargetPlatformMinVersion = 10.0.17763.0
+build_property.UsingMicrosoftNETSdkWeb = 
+build_property.ProjectTypeGuids = 9A19103F-16F7-4668-BE54-9A1E7A4F7556
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = PageFactory
+build_property.ProjectDir = C:\Users\Владелец\OneDrive\Рабочий стол\Курсовая работа\PageFactory\PageFactory\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.CsWinRTAotOptimizerEnabled = true
+build_property.CsWinRTAotExportsEnabled = 
+build_property.CsWinRTRcwFactoryFallbackGeneratorForceOptIn = 
+build_property.CsWinRTRcwFactoryFallbackGeneratorForceOptOut = 
+build_property.CsWinRTCcwLookupTableGeneratorEnabled = true
+build_property.CsWinRTMergeReferencedActivationFactories = 
+build_property.CsWinRTAotWarningLevel = 
+build_property.CsWinRTUseWindowsUIXamlProjections = false
+build_property.EffectiveAnalysisLevelStyle = 9.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/Владелец/OneDrive/Рабочий стол/Курсовая работа/PageFactory/PageFactory/AdminPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = PageFactory.AdminPage.xaml
+build_metadata.AdditionalFiles.TargetPath = AdminPage.xaml
+build_metadata.AdditionalFiles.RelativePath = AdminPage.xaml
+
+[C:/Users/Владелец/OneDrive/Рабочий стол/Курсовая работа/PageFactory/PageFactory/App.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = PageFactory.App.xaml
+build_metadata.AdditionalFiles.TargetPath = App.xaml
+build_metadata.AdditionalFiles.RelativePath = App.xaml
+
+[C:/Users/Владелец/OneDrive/Рабочий стол/Курсовая работа/PageFactory/PageFactory/AppShell.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = PageFactory.AppShell.xaml
+build_metadata.AdditionalFiles.TargetPath = AppShell.xaml
+build_metadata.AdditionalFiles.RelativePath = AppShell.xaml
+
+[C:/Users/Владелец/OneDrive/Рабочий стол/Курсовая работа/PageFactory/PageFactory/BookPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = PageFactory.BookPage.xaml
+build_metadata.AdditionalFiles.TargetPath = BookPage.xaml
+build_metadata.AdditionalFiles.RelativePath = BookPage.xaml
+
+[C:/Users/Владелец/OneDrive/Рабочий стол/Курсовая работа/PageFactory/PageFactory/CartPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = PageFactory.CartPage.xaml
+build_metadata.AdditionalFiles.TargetPath = CartPage.xaml
+build_metadata.AdditionalFiles.RelativePath = CartPage.xaml
+
+[C:/Users/Владелец/OneDrive/Рабочий стол/Курсовая работа/PageFactory/PageFactory/Entrance.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = PageFactory.Entrance.xaml
+build_metadata.AdditionalFiles.TargetPath = Entrance.xaml
+build_metadata.AdditionalFiles.RelativePath = Entrance.xaml
+
+[C:/Users/Владелец/OneDrive/Рабочий стол/Курсовая работа/PageFactory/PageFactory/FavoritesPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = PageFactory.FavoritesPage.xaml
+build_metadata.AdditionalFiles.TargetPath = FavoritesPage.xaml
+build_metadata.AdditionalFiles.RelativePath = FavoritesPage.xaml
+
+[C:/Users/Владелец/OneDrive/Рабочий стол/Курсовая работа/PageFactory/PageFactory/MainPage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = PageFactory.MainPage.xaml
+build_metadata.AdditionalFiles.TargetPath = MainPage.xaml
+build_metadata.AdditionalFiles.RelativePath = MainPage.xaml
+
+[C:/Users/Владелец/OneDrive/Рабочий стол/Курсовая работа/PageFactory/PageFactory/ProfilePage.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = PageFactory.ProfilePage.xaml
+build_metadata.AdditionalFiles.TargetPath = ProfilePage.xaml
+build_metadata.AdditionalFiles.RelativePath = ProfilePage.xaml
+
+[C:/Users/Владелец/OneDrive/Рабочий стол/Курсовая работа/PageFactory/PageFactory/Registration.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = PageFactory.Registration.xaml
+build_metadata.AdditionalFiles.TargetPath = Registration.xaml
+build_metadata.AdditionalFiles.RelativePath = Registration.xaml
+
+[C:/Users/Владелец/OneDrive/Рабочий стол/Курсовая работа/PageFactory/PageFactory/Resources/Styles/Colors.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = PageFactory.Resources.Styles.Colors.xaml
+build_metadata.AdditionalFiles.TargetPath = Resources\Styles\Colors.xaml
+build_metadata.AdditionalFiles.RelativePath = Resources\Styles\Colors.xaml
+
+[C:/Users/Владелец/OneDrive/Рабочий стол/Курсовая работа/PageFactory/PageFactory/Resources/Styles/Styles.xaml]
+build_metadata.AdditionalFiles.GenKind = Xaml
+build_metadata.AdditionalFiles.ManifestResourceName = PageFactory.Resources.Styles.Styles.xaml
+build_metadata.AdditionalFiles.TargetPath = Resources\Styles\Styles.xaml
+build_metadata.AdditionalFiles.RelativePath = Resources\Styles\Styles.xaml

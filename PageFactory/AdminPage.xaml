@@ -1,0 +1,953 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PageFactory.AdminPage"
+             MinimumHeightRequest="856"
+             MinimumWidthRequest="923">
+
+    <Grid RowDefinitions="Auto, *">
+
+        <!-- Фон -->
+        <Grid Grid.RowSpan="2">
+            <Image Source="welcome.jpg" Aspect="AspectFill"
+                   HorizontalOptions="Start" WidthRequest="160"/>
+            <Image Source="welcome.jpg" Aspect="AspectFill"
+                   HorizontalOptions="End" WidthRequest="160"/>
+            <BoxView BackgroundColor="#F0F5E8"
+                     HorizontalOptions="Fill"
+                     VerticalOptions="Fill"
+                     Margin="160, 0"/>
+        </Grid>
+
+        <!-- Верхняя панель -->
+        <BoxView Grid.Row="0" BackgroundColor="#8AA55A" HeightRequest="50"/>
+        <Grid Grid.Row="0"
+              ColumnDefinitions="Auto, *, Auto, Auto"
+              Padding="10, 0" HeightRequest="50">
+
+            <Label Grid.Column="0" Text="Фабрика страниц — Админ"
+                   FontFamily="Roboto" FontAttributes="Bold"
+                   FontSize="18" TextColor="White"
+                   VerticalOptions="Center"/>
+
+            <Label Grid.Column="2" Text="🏠 Магазин"
+                   FontFamily="Roboto" FontSize="16"
+                   TextColor="White" VerticalOptions="Center"
+                   Margin="0, 0, 15, 0">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnStoreTapped"/>
+                </Label.GestureRecognizers>
+            </Label>
+
+            <Label Grid.Column="3" Text="👤" FontSize="24"
+                   VerticalOptions="Center">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnProfileTapped"/>
+                </Label.GestureRecognizers>
+            </Label>
+        </Grid>
+
+        <!-- Контент -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="170, 30" Spacing="20">
+
+                <Label Text="Панель администратора"
+                       FontFamily="Roboto" FontAttributes="Bold"
+                       FontSize="30" TextColor="Black"/>
+
+                <BoxView HeightRequest="1" BackgroundColor="#8AA55A"/>
+
+                <!-- ═══════════════════════════════════════════════════════ -->
+                <!--                  СТАТИСТИКА ПРОДАЖ                     -->
+                <!-- ═══════════════════════════════════════════════════════ -->
+
+                <Label Text="Статистика продаж"
+                       FontFamily="Roboto" FontAttributes="Bold"
+                       FontSize="22" TextColor="#5A7A2E"
+                       TextDecorations="Underline"/>
+
+                <Grid ColumnDefinitions="*, *, Auto, Auto, Auto" ColumnSpacing="15">
+                    <VerticalStackLayout Grid.Column="0" Spacing="4">
+                        <Label Text="Дата с:" FontFamily="Roboto"
+                               FontSize="14" TextColor="Black"/>
+                        <DatePicker x:Name="DateFrom"
+                                    Format="dd.MM.yyyy"
+                                    BackgroundColor="White"
+                                    TextColor="Black"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="1" Spacing="4">
+                        <Label Text="Дата по:" FontFamily="Roboto"
+                               FontSize="14" TextColor="Black"/>
+                        <DatePicker x:Name="DateTo"
+                                    Format="dd.MM.yyyy"
+                                    BackgroundColor="White"
+                                    TextColor="Black"/>
+                    </VerticalStackLayout>
+
+                    <Button Grid.Column="2"
+                            Text="Сформировать отчёт"
+                            FontFamily="Roboto"
+                            BackgroundColor="#8AA55A"
+                            TextColor="White"
+                            CornerRadius="20"
+                            HeightRequest="44"
+                            WidthRequest="200"
+                            VerticalOptions="End"
+                            Clicked="OnGenerateReportClicked"/>
+
+                    <Button Grid.Column="3"
+                            Text="📄 Экспорт CSV"
+                            FontFamily="Roboto"
+                            BackgroundColor="#5A7A2E"
+                            TextColor="White"
+                            CornerRadius="20"
+                            HeightRequest="44"
+                            WidthRequest="160"
+                            VerticalOptions="End"
+                            Clicked="OnExportCsvClicked"/>
+
+                    <Button Grid.Column="4"
+                            Text="📝 Экспорт Word"
+                            FontFamily="Roboto"
+                            BackgroundColor="#3A5A1E"
+                            TextColor="White"
+                            CornerRadius="20"
+                            HeightRequest="44"
+                            WidthRequest="160"
+                            VerticalOptions="End"
+                            Clicked="OnExportWordClicked"/>
+                </Grid>
+
+                <!-- Итоги -->
+                <Grid ColumnDefinitions="*, *, *" ColumnSpacing="15">
+                    <Frame Grid.Column="0" BackgroundColor="White"
+                           CornerRadius="12" Padding="15"
+                           BorderColor="#D0D0D0">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Всего заказов"
+                                   FontFamily="Roboto" FontSize="14"
+                                   TextColor="#777"/>
+                            <Label x:Name="TotalOrdersLabel"
+                                   Text="0"
+                                   FontFamily="Roboto" FontAttributes="Bold"
+                                   FontSize="28" TextColor="Black"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <Frame Grid.Column="1" BackgroundColor="White"
+                           CornerRadius="12" Padding="15"
+                           BorderColor="#D0D0D0">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Всего продано книг"
+                                   FontFamily="Roboto" FontSize="14"
+                                   TextColor="#777"/>
+                            <Label x:Name="TotalBooksLabel"
+                                   Text="0"
+                                   FontFamily="Roboto" FontAttributes="Bold"
+                                   FontSize="28" TextColor="Black"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <Frame Grid.Column="2" BackgroundColor="White"
+                           CornerRadius="12" Padding="15"
+                           BorderColor="#D0D0D0">
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="Общая выручка"
+                                   FontFamily="Roboto" FontSize="14"
+                                   TextColor="#777"/>
+                            <Label x:Name="TotalRevenueLabel"
+                                   Text="0 ₽"
+                                   FontFamily="Roboto" FontAttributes="Bold"
+                                   FontSize="28" TextColor="#5A7A2E"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                </Grid>
+
+                <!-- Таблица статистики по книгам -->
+                <Label Text="Продажи по книгам"
+                       FontFamily="Roboto" FontAttributes="Bold"
+                       FontSize="18" TextColor="Black"
+                       Margin="0, 10, 0, 0"/>
+
+                <Grid ColumnDefinitions="*, Auto, Auto"
+                      BackgroundColor="#8AA55A"
+                      Padding="10, 8">
+                    <Label Grid.Column="0" Text="Книга / Автор"
+                           FontFamily="Roboto" FontAttributes="Bold"
+                           FontSize="14" TextColor="White"/>
+                    <Label Grid.Column="1" Text="Продано"
+                           FontFamily="Roboto" FontAttributes="Bold"
+                           FontSize="14" TextColor="White"
+                           WidthRequest="100" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Column="2" Text="Выручка"
+                           FontFamily="Roboto" FontAttributes="Bold"
+                           FontSize="14" TextColor="White"
+                           WidthRequest="120" HorizontalTextAlignment="End"/>
+                </Grid>
+
+                <CollectionView x:Name="ReportCollection"
+                                SelectionMode="None">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnDefinitions="*, Auto, Auto"
+                                  Padding="10, 10"
+                                  BackgroundColor="White">
+                                <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                    <Label Text="{Binding Title}"
+                                           FontFamily="Roboto"
+                                           FontAttributes="Bold"
+                                           FontSize="14" TextColor="Black"/>
+                                    <Label Text="{Binding AuthorName}"
+                                           FontFamily="Roboto"
+                                           FontSize="12" TextColor="#777"/>
+                                </VerticalStackLayout>
+                                <Label Grid.Column="1"
+                                       Text="{Binding TotalSold}"
+                                       FontFamily="Roboto"
+                                       FontSize="14" TextColor="Black"
+                                       WidthRequest="100"
+                                       HorizontalTextAlignment="Center"
+                                       VerticalOptions="Center"/>
+                                <Label Grid.Column="2"
+                                       FontFamily="Roboto"
+                                       FontSize="14" TextColor="#5A7A2E"
+                                       FontAttributes="Bold"
+                                       WidthRequest="120"
+                                       HorizontalTextAlignment="End"
+                                       VerticalOptions="Center">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding Revenue}"/>
+                                            <Span Text=" ₽"/>
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <Label x:Name="EmptyReportLabel"
+                       Text="Нет данных за выбранный период"
+                       FontFamily="Roboto" FontSize="16"
+                       TextColor="#777" IsVisible="False"
+                       HorizontalOptions="Center"
+                       Margin="0, 20"/>
+
+                <BoxView HeightRequest="1" BackgroundColor="#8AA55A" Margin="0, 10"/>
+
+                <!-- График продаж -->
+                <Label Text="График продаж"
+                       FontFamily="Roboto" FontAttributes="Bold"
+                       FontSize="18" TextColor="Black"
+                       Margin="0, 10, 0, 0"/>
+
+                <ScrollView Orientation="Horizontal" HeightRequest="250">
+                    <CollectionView x:Name="ChartCollection"
+                                    ItemsLayout="HorizontalList"
+                                    SelectionMode="None">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <VerticalStackLayout Spacing="4"
+                                                     WidthRequest="80"
+                                                     Margin="5, 0"
+                                                     VerticalOptions="End">
+                                    <Label Text="{Binding TotalSold}"
+                                           FontFamily="Roboto" FontSize="12"
+                                           FontAttributes="Bold" TextColor="Black"
+                                           HorizontalOptions="Center"/>
+                                    <BoxView BackgroundColor="#8AA55A"
+                                             WidthRequest="50"
+                                             HeightRequest="{Binding BarHeight}"
+                                             HorizontalOptions="Center"
+                                             VerticalOptions="End"/>
+                                    <Label Text="{Binding ShortTitle}"
+                                           FontFamily="Roboto" FontSize="10"
+                                           TextColor="#555"
+                                           HorizontalOptions="Center"
+                                           HorizontalTextAlignment="Center"
+                                           LineBreakMode="WordWrap"
+                                           MaxLines="2"
+                                           WidthRequest="75"/>
+                                </VerticalStackLayout>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </ScrollView>
+
+                <BoxView HeightRequest="1" BackgroundColor="#8AA55A" Margin="0, 10"/>
+
+                <!-- ═══════════════════════════════════════════════════════ -->
+                <!--                  ТОП ПОПУЛЯРНЫХ КНИГ                   -->
+                <!-- ═══════════════════════════════════════════════════════ -->
+
+                <Label Text="Топ популярных книг"
+                       FontFamily="Roboto" FontAttributes="Bold"
+                       FontSize="22" TextColor="#5A7A2E"
+                       TextDecorations="Underline"
+                       Margin="0, 0, 0, 10"/>
+
+                <Grid ColumnDefinitions="60, *, Auto, Auto, Auto"
+                      BackgroundColor="#8AA55A"
+                      Padding="10, 8">
+                    <Label Grid.Column="0" Text="Место"
+                           FontFamily="Roboto" FontAttributes="Bold"
+                           FontSize="14" TextColor="White"
+                           HorizontalTextAlignment="Center"/>
+                    <Label Grid.Column="1" Text="Книга / Автор / Жанр"
+                           FontFamily="Roboto" FontAttributes="Bold"
+                           FontSize="14" TextColor="White"/>
+                    <Label Grid.Column="2" Text="Заказов"
+                           FontFamily="Roboto" FontAttributes="Bold"
+                           FontSize="14" TextColor="White"
+                           WidthRequest="80" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Column="3" Text="Продано"
+                           FontFamily="Roboto" FontAttributes="Bold"
+                           FontSize="14" TextColor="White"
+                           WidthRequest="80" HorizontalTextAlignment="Center"/>
+                    <Label Grid.Column="4" Text="Выручка"
+                           FontFamily="Roboto" FontAttributes="Bold"
+                           FontSize="14" TextColor="White"
+                           WidthRequest="120" HorizontalTextAlignment="End"/>
+                </Grid>
+
+                <CollectionView x:Name="PopularBooksCollection"
+                                SelectionMode="None">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnDefinitions="60, *, Auto, Auto, Auto"
+                                  Padding="10, 12"
+                                  BackgroundColor="White">
+                                <Label Grid.Column="0"
+                                       Text="{Binding RankDisplay}"
+                                       FontFamily="Roboto" FontAttributes="Bold"
+                                       FontSize="20"
+                                       HorizontalTextAlignment="Center"
+                                       VerticalOptions="Center"/>
+                                <VerticalStackLayout Grid.Column="1" Spacing="2"
+                                                     VerticalOptions="Center">
+                                    <Label Text="{Binding Title}"
+                                           FontFamily="Roboto" FontAttributes="Bold"
+                                           FontSize="14" TextColor="Black"/>
+                                    <Label Text="{Binding AuthorName}"
+                                           FontFamily="Roboto" FontSize="12"
+                                           TextColor="#555"/>
+                                    <Label Text="{Binding GenreName}"
+                                           FontFamily="Roboto" FontSize="11"
+                                           TextColor="#8AA55A"/>
+                                </VerticalStackLayout>
+                                <Label Grid.Column="2"
+                                       Text="{Binding OrdersCount}"
+                                       FontFamily="Roboto" FontSize="14"
+                                       TextColor="#555"
+                                       WidthRequest="80"
+                                       HorizontalTextAlignment="Center"
+                                       VerticalOptions="Center"/>
+                                <Label Grid.Column="3"
+                                       Text="{Binding TotalSold}"
+                                       FontFamily="Roboto" FontAttributes="Bold"
+                                       FontSize="14" TextColor="Black"
+                                       WidthRequest="80"
+                                       HorizontalTextAlignment="Center"
+                                       VerticalOptions="Center"/>
+                                <Label Grid.Column="4"
+                                       FontFamily="Roboto" FontAttributes="Bold"
+                                       FontSize="14" TextColor="#5A7A2E"
+                                       WidthRequest="120"
+                                       HorizontalTextAlignment="End"
+                                       VerticalOptions="Center">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding Revenue}"/>
+                                            <Span Text=" ₽"/>
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <Label x:Name="PopularBooksEmptyLabel"
+                       Text="Нет данных за выбранный период"
+                       FontFamily="Roboto" FontSize="16"
+                       TextColor="#777" IsVisible="False"
+                       HorizontalOptions="Center"
+                       Margin="0, 10"/>
+
+                <BoxView HeightRequest="1" BackgroundColor="#8AA55A" Margin="0, 10"/>
+
+                <!-- ═══════════════════════════════════════════════════════ -->
+                <!--               РЕДАКТИРОВАНИЕ КНИГИ                     -->
+                <!-- ═══════════════════════════════════════════════════════ -->
+
+                <Label Text="Редактировать книгу"
+                       FontFamily="Roboto" FontAttributes="Bold"
+                       FontSize="22" TextColor="#5A7A2E"
+                       TextDecorations="Underline"/>
+
+                <Grid ColumnDefinitions="*, Auto" ColumnSpacing="15">
+                    <VerticalStackLayout Grid.Column="0" Spacing="4">
+                        <Label Text="Поиск книги" FontFamily="Roboto"
+                               FontSize="14" TextColor="Black"/>
+                        <Entry x:Name="SearchBookEntry"
+                               FontFamily="Roboto" BackgroundColor="White"
+                               TextColor="Black" HeightRequest="36"
+                               Placeholder="Начните вводить название книги..."
+                               TextChanged="OnSearchBookChanged"/>
+                        <CollectionView x:Name="SearchBookResults"
+                                        MaximumHeightRequest="150"
+                                        SelectionMode="Single"
+                                        IsVisible="False"
+                                        SelectionChanged="OnSearchBookResultSelected">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Label Text="{Binding Title}"
+                                           FontFamily="Roboto" FontSize="14"
+                                           TextColor="Black" Padding="10, 8"
+                                           BackgroundColor="White"/>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                    <Button Grid.Column="1"
+                            Text="Удалить книгу"
+                            FontFamily="Roboto"
+                            BackgroundColor="#CC4444"
+                            TextColor="White"
+                            CornerRadius="20"
+                            HeightRequest="44"
+                            WidthRequest="160"
+                            VerticalOptions="Start"
+                            Margin="0, 24, 0, 0"
+                            Clicked="OnDeleteBookClicked"/>
+                </Grid>
+
+                <Grid ColumnDefinitions="*, *" ColumnSpacing="20"
+                      RowDefinitions="Auto, Auto, Auto" RowSpacing="15"
+                      x:Name="EditPanel" IsVisible="False">
+
+                    <VerticalStackLayout Grid.Row="0" Grid.Column="0" Spacing="4">
+                        <Label Text="Название *" FontFamily="Roboto"
+                               FontSize="14" TextColor="Black"/>
+                        <Entry x:Name="EditTitleEntry"
+                               FontFamily="Roboto" BackgroundColor="White"
+                               TextColor="Black" HeightRequest="36"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Row="0" Grid.Column="1" Spacing="4">
+                        <Label Text="Автор *" FontFamily="Roboto"
+                               FontSize="14" TextColor="Black"/>
+                        <Entry x:Name="EditAuthorEntry"
+                               FontFamily="Roboto" BackgroundColor="White"
+                               TextColor="Black" HeightRequest="36"
+                               Placeholder="Введите имя автора..."
+                               TextChanged="OnEditAuthorChanged"/>
+                        <CollectionView x:Name="EditAuthorResults"
+                                        MaximumHeightRequest="120"
+                                        SelectionMode="Single"
+                                        IsVisible="False"
+                                        SelectionChanged="OnEditAuthorSelected">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Label Text="{Binding Name}"
+                                           FontFamily="Roboto" FontSize="13"
+                                           TextColor="Black" Padding="8, 6"
+                                           BackgroundColor="White"/>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Row="1" Grid.Column="0" Spacing="4">
+                        <Label Text="Жанр *" FontFamily="Roboto"
+                               FontSize="14" TextColor="Black"/>
+                        <Entry x:Name="EditGenreEntry"
+                               FontFamily="Roboto" BackgroundColor="White"
+                               TextColor="Black" HeightRequest="36"
+                               Placeholder="Введите жанр..."
+                               TextChanged="OnEditGenreChanged"/>
+                        <CollectionView x:Name="EditGenreResults"
+                                        MaximumHeightRequest="120"
+                                        SelectionMode="Single"
+                                        IsVisible="False"
+                                        SelectionChanged="OnEditGenreSelected">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Label Text="{Binding Name}"
+                                           FontFamily="Roboto" FontSize="13"
+                                           TextColor="Black" Padding="8, 6"
+                                           BackgroundColor="White"/>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Row="1" Grid.Column="1" Spacing="4">
+                        <Label Text="Издательство *" FontFamily="Roboto"
+                               FontSize="14" TextColor="Black"/>
+                        <Entry x:Name="EditPublisherEntry"
+                               FontFamily="Roboto" BackgroundColor="White"
+                               TextColor="Black" HeightRequest="36"
+                               Placeholder="Введите издательство..."
+                               TextChanged="OnEditPublisherChanged"/>
+                        <CollectionView x:Name="EditPublisherResults"
+                                        MaximumHeightRequest="120"
+                                        SelectionMode="Single"
+                                        IsVisible="False"
+                                        SelectionChanged="OnEditPublisherSelected">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Label Text="{Binding Name}"
+                                           FontFamily="Roboto" FontSize="13"
+                                           TextColor="Black" Padding="8, 6"
+                                           BackgroundColor="White"/>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Row="2" Grid.Column="0" Spacing="4">
+                        <Label Text="Год издания *" FontFamily="Roboto"
+                               FontSize="14" TextColor="Black"/>
+                        <Entry x:Name="EditYearEntry"
+                               FontFamily="Roboto" BackgroundColor="White"
+                               TextColor="Black" HeightRequest="36"
+                               Keyboard="Numeric"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Row="2" Grid.Column="1" Spacing="4">
+                        <Label Text="Цена (₽) *" FontFamily="Roboto"
+                               FontSize="14" TextColor="Black"/>
+                        <Entry x:Name="EditPriceEntry"
+                               FontFamily="Roboto" BackgroundColor="White"
+                               TextColor="Black" HeightRequest="36"
+                               Keyboard="Numeric"/>
+                    </VerticalStackLayout>
+                </Grid>
+
+                <VerticalStackLayout Spacing="4" x:Name="EditIsbnPanel" IsVisible="False">
+                    <Label Text="ISBN" FontFamily="Roboto"
+                           FontSize="14" TextColor="Black"/>
+                    <Entry x:Name="EditIsbnEntry"
+                           FontFamily="Roboto" BackgroundColor="White"
+                           TextColor="Black" HeightRequest="36"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="4" x:Name="EditAnnotationPanel" IsVisible="False">
+                    <Label Text="Аннотация" FontFamily="Roboto"
+                           FontSize="14" TextColor="Black"/>
+                    <Editor x:Name="EditAnnotationEntry"
+                            FontFamily="Roboto" BackgroundColor="White"
+                            TextColor="Black" HeightRequest="100"/>
+                </VerticalStackLayout>
+
+                <Button Text="Сохранить изменения"
+                        x:Name="SaveEditButton"
+                        FontFamily="Roboto"
+                        BackgroundColor="#5A7A2E"
+                        TextColor="White"
+                        CornerRadius="20"
+                        HeightRequest="44"
+                        WidthRequest="220"
+                        IsVisible="False"
+                        Clicked="OnSaveEditClicked"/>
+
+                <BoxView HeightRequest="1" BackgroundColor="#8AA55A" Margin="0, 10"/>
+
+                <!-- ═══════════════════════════════════════════════════════ -->
+                <!--                  ДОБАВЛЕНИЕ КНИГИ                      -->
+                <!-- ═══════════════════════════════════════════════════════ -->
+
+                <Label Text="Добавить книгу"
+                       FontFamily="Roboto" FontAttributes="Bold"
+                       FontSize="22" TextColor="#5A7A2E"
+                       TextDecorations="Underline"/>
+
+                <Grid ColumnDefinitions="*, *" ColumnSpacing="20"
+                      RowDefinitions="Auto, Auto, Auto" RowSpacing="15">
+
+                    <VerticalStackLayout Grid.Row="0" Grid.Column="0" Spacing="4">
+                        <Label Text="Название *" FontFamily="Roboto"
+                               FontSize="14" TextColor="Black"/>
+                        <Entry x:Name="NewTitleEntry"
+                               FontFamily="Roboto" BackgroundColor="White"
+                               TextColor="Black" HeightRequest="36"
+                               Placeholder="Введите название"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Row="0" Grid.Column="1" Spacing="4">
+                        <Label Text="Автор *" FontFamily="Roboto"
+                               FontSize="14" TextColor="Black"/>
+                        <Entry x:Name="NewAuthorEntry"
+                               FontFamily="Roboto" BackgroundColor="White"
+                               TextColor="Black" HeightRequest="36"
+                               Placeholder="Введите имя автора..."
+                               TextChanged="OnNewAuthorChanged"/>
+                        <CollectionView x:Name="NewAuthorResults"
+                                        MaximumHeightRequest="120"
+                                        SelectionMode="Single"
+                                        IsVisible="False"
+                                        SelectionChanged="OnNewAuthorSelected">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Label Text="{Binding Name}"
+                                           FontFamily="Roboto" FontSize="13"
+                                           TextColor="Black" Padding="8, 6"
+                                           BackgroundColor="White"/>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Row="1" Grid.Column="0" Spacing="4">
+                        <Label Text="Жанр *" FontFamily="Roboto"
+                               FontSize="14" TextColor="Black"/>
+                        <Entry x:Name="NewGenreEntry"
+                               FontFamily="Roboto" BackgroundColor="White"
+                               TextColor="Black" HeightRequest="36"
+                               Placeholder="Введите жанр..."
+                               TextChanged="OnNewGenreChanged"/>
+                        <CollectionView x:Name="NewGenreResults"
+                                        MaximumHeightRequest="120"
+                                        SelectionMode="Single"
+                                        IsVisible="False"
+                                        SelectionChanged="OnNewGenreSelected">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Label Text="{Binding Name}"
+                                           FontFamily="Roboto" FontSize="13"
+                                           TextColor="Black" Padding="8, 6"
+                                           BackgroundColor="White"/>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Row="1" Grid.Column="1" Spacing="4">
+                        <Label Text="Издательство *" FontFamily="Roboto"
+                               FontSize="14" TextColor="Black"/>
+                        <Entry x:Name="NewPublisherEntry"
+                               FontFamily="Roboto" BackgroundColor="White"
+                               TextColor="Black" HeightRequest="36"
+                               Placeholder="Введите издательство..."
+                               TextChanged="OnNewPublisherChanged"/>
+                        <CollectionView x:Name="NewPublisherResults"
+                                        MaximumHeightRequest="120"
+                                        SelectionMode="Single"
+                                        IsVisible="False"
+                                        SelectionChanged="OnNewPublisherSelected">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Label Text="{Binding Name}"
+                                           FontFamily="Roboto" FontSize="13"
+                                           TextColor="Black" Padding="8, 6"
+                                           BackgroundColor="White"/>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Row="2" Grid.Column="0" Spacing="4">
+                        <Label Text="Год издания *" FontFamily="Roboto"
+                               FontSize="14" TextColor="Black"/>
+                        <Entry x:Name="NewYearEntry"
+                               FontFamily="Roboto" BackgroundColor="White"
+                               TextColor="Black" HeightRequest="36"
+                               Placeholder="Например: 2024"
+                               Keyboard="Numeric"/>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Row="2" Grid.Column="1" Spacing="4">
+                        <Label Text="Цена (₽) *" FontFamily="Roboto"
+                               FontSize="14" TextColor="Black"/>
+                        <Entry x:Name="NewPriceEntry"
+                               FontFamily="Roboto" BackgroundColor="White"
+                               TextColor="Black" HeightRequest="36"
+                               Placeholder="Например: 500"
+                               Keyboard="Numeric"/>
+                    </VerticalStackLayout>
+                </Grid>
+
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="ISBN" FontFamily="Roboto"
+                           FontSize="14" TextColor="Black"/>
+                    <Entry x:Name="NewIsbnEntry"
+                           FontFamily="Roboto" BackgroundColor="White"
+                           TextColor="Black" HeightRequest="36"
+                           Placeholder="Например: 9780199232765"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Аннотация" FontFamily="Roboto"
+                           FontSize="14" TextColor="Black"/>
+                    <Editor x:Name="NewAnnotationEntry"
+                            FontFamily="Roboto" BackgroundColor="White"
+                            TextColor="Black" HeightRequest="100"
+                            Placeholder="Введите аннотацию"/>
+                </VerticalStackLayout>
+
+                <HorizontalStackLayout Spacing="15">
+                    <Button Text="Добавить книгу"
+                            FontFamily="Roboto"
+                            BackgroundColor="#8AA55A"
+                            TextColor="White"
+                            CornerRadius="20"
+                            HeightRequest="44"
+                            WidthRequest="200"
+                            Clicked="OnAddBookClicked"/>
+                    <Button Text="📂 Импорт из CSV"
+                            FontFamily="Roboto"
+                            BackgroundColor="#5A7A2E"
+                            TextColor="White"
+                            CornerRadius="20"
+                            HeightRequest="44"
+                            WidthRequest="200"
+                            Clicked="OnImportCsvClicked"/>
+                </HorizontalStackLayout>
+
+                <Label x:Name="ImportResultLabel"
+                       FontFamily="Roboto" FontSize="14"
+                       TextColor="#5A7A2E" IsVisible="False"
+                       Margin="0, 5"/>
+
+                <BoxView HeightRequest="1" BackgroundColor="#8AA55A" Margin="0, 10"/>
+
+                <!-- ═══════════════════════════════════════════════════════ -->
+                <!--                 УДАЛЕНИЕ ПОЛЬЗОВАТЕЛЕЙ                 -->
+                <!-- ═══════════════════════════════════════════════════════ -->
+
+                <Label Text="Управление пользователями"
+                       FontFamily="Roboto" FontAttributes="Bold"
+                       FontSize="22" TextColor="#5A7A2E"
+                       TextDecorations="Underline"/>
+
+                <VerticalStackLayout Spacing="4">
+                    <Label Text="Поиск пользователя (по логину или имени)"
+                           FontFamily="Roboto" FontSize="14" TextColor="Black"/>
+                    <Entry x:Name="SearchUserEntry"
+                           FontFamily="Roboto" BackgroundColor="White"
+                           TextColor="Black" HeightRequest="36"
+                           Placeholder="Введите логин, имя или фамилию..."
+                           TextChanged="OnSearchUserChanged"/>
+                    <CollectionView x:Name="SearchUserResults"
+                                    MaximumHeightRequest="200"
+                                    SelectionMode="Single"
+                                    IsVisible="False"
+                                    SelectionChanged="OnSearchUserResultSelected">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="*, Auto"
+                                      Padding="10, 8"
+                                      BackgroundColor="White">
+                                    <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                        <Label FontFamily="Roboto" FontAttributes="Bold"
+                                               FontSize="14" TextColor="Black">
+                                            <Label.FormattedText>
+                                                <FormattedString>
+                                                    <Span Text="{Binding Lastname}"/>
+                                                    <Span Text=" "/>
+                                                    <Span Text="{Binding Name}"/>
+                                                    <Span Text=" "/>
+                                                    <Span Text="{Binding Surname}"/>
+                                                </FormattedString>
+                                            </Label.FormattedText>
+                                        </Label>
+                                        <Label FontFamily="Roboto" FontSize="12"
+                                               TextColor="#777">
+                                            <Label.FormattedText>
+                                                <FormattedString>
+                                                    <Span Text="Логин: "/>
+                                                    <Span Text="{Binding Login}"/>
+                                                    <Span Text="  |  Роль: "/>
+                                                    <Span Text="{Binding Role}"/>
+                                                </FormattedString>
+                                            </Label.FormattedText>
+                                        </Label>
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                </VerticalStackLayout>
+
+                <!-- Карточка выбранного пользователя -->
+                <Frame x:Name="SelectedUserPanel"
+                       IsVisible="False"
+                       BackgroundColor="White"
+                       CornerRadius="12"
+                       Padding="15"
+                       BorderColor="#D0D0D0">
+                    <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto, Auto">
+                        <VerticalStackLayout Grid.Column="0" Grid.RowSpan="2" Spacing="4">
+                            <Label x:Name="SelectedUserNameLabel"
+                                   FontFamily="Roboto" FontAttributes="Bold"
+                                   FontSize="16" TextColor="Black"/>
+                            <Label x:Name="SelectedUserLoginLabel"
+                                   FontFamily="Roboto" FontSize="13"
+                                   TextColor="#777"/>
+                        </VerticalStackLayout>
+                        <Button Grid.Column="1" Grid.Row="0"
+                                Text="Удалить пользователя"
+                                FontFamily="Roboto"
+                                BackgroundColor="#CC4444"
+                                TextColor="White"
+                                CornerRadius="20"
+                                HeightRequest="44"
+                                WidthRequest="220"
+                                VerticalOptions="Center"
+                                Clicked="OnDeleteUserClicked"/>
+                    </Grid>
+                </Frame>
+
+                <BoxView HeightRequest="1" BackgroundColor="#8AA55A" Margin="0, 10"/>
+
+                <!-- ═══════════════════════════════════════════════════════ -->
+                <!--                      ЛОГИ                              -->
+                <!-- ═══════════════════════════════════════════════════════ -->
+
+                <Label Text="Журнал операций (логи)"
+                       FontFamily="Roboto" FontAttributes="Bold"
+                       FontSize="22" TextColor="#5A7A2E"
+                       TextDecorations="Underline"/>
+
+                <!-- Фильтр логов -->
+                <Grid ColumnDefinitions="*, *, Auto, Auto" ColumnSpacing="15">
+                    <VerticalStackLayout Grid.Column="0" Spacing="4">
+                        <Label Text="Таблица" FontFamily="Roboto"
+                               FontSize="14" TextColor="Black"/>
+                        <Entry x:Name="LogTableFilterEntry"
+                               FontFamily="Roboto" BackgroundColor="White"
+                               TextColor="Black" HeightRequest="36"
+                               Placeholder="Фильтр по таблице..."/>
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1" Spacing="4">
+                        <Label Text="Пользователь" FontFamily="Roboto"
+                               FontSize="14" TextColor="Black"/>
+                        <Entry x:Name="LogUserFilterEntry"
+                               FontFamily="Roboto" BackgroundColor="White"
+                               TextColor="Black" HeightRequest="36"
+                               Placeholder="Фильтр по логину..."/>
+                    </VerticalStackLayout>
+                    <Button Grid.Column="2"
+                            Text="Применить фильтр"
+                            FontFamily="Roboto"
+                            BackgroundColor="#8AA55A"
+                            TextColor="White"
+                            CornerRadius="20"
+                            HeightRequest="44"
+                            WidthRequest="180"
+                            VerticalOptions="End"
+                            Clicked="OnApplyLogFilterClicked"/>
+                    <Button Grid.Column="3"
+                            Text="Сбросить"
+                            FontFamily="Roboto"
+                            BackgroundColor="#AAAAAA"
+                            TextColor="White"
+                            CornerRadius="20"
+                            HeightRequest="44"
+                            WidthRequest="120"
+                            VerticalOptions="End"
+                            Clicked="OnResetLogFilterClicked"/>
+                </Grid>
+
+                <!-- Заголовок таблицы логов -->
+                <Grid ColumnDefinitions="60, *, *, *, Auto"
+                      BackgroundColor="#8AA55A"
+                      Padding="10, 8">
+                    <Label Grid.Column="0" Text="ID"
+                           FontFamily="Roboto" FontAttributes="Bold"
+                           FontSize="14" TextColor="White"
+                           HorizontalTextAlignment="Center"/>
+                    <Label Grid.Column="1" Text="Операция"
+                           FontFamily="Roboto" FontAttributes="Bold"
+                           FontSize="14" TextColor="White"/>
+                    <Label Grid.Column="2" Text="Таблица"
+                           FontFamily="Roboto" FontAttributes="Bold"
+                           FontSize="14" TextColor="White"/>
+                    <Label Grid.Column="3" Text="Пользователь"
+                           FontFamily="Roboto" FontAttributes="Bold"
+                           FontSize="14" TextColor="White"/>
+                    <Label Grid.Column="4" Text="Дата и время"
+                           FontFamily="Roboto" FontAttributes="Bold"
+                           FontSize="14" TextColor="White"
+                           WidthRequest="160" HorizontalTextAlignment="End"/>
+                </Grid>
+
+                <CollectionView x:Name="LogsCollection"
+                                SelectionMode="None">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid ColumnDefinitions="60, *, *, *, Auto"
+                                  Padding="10, 10"
+                                  BackgroundColor="White">
+                                <Label Grid.Column="0"
+                                       Text="{Binding Id}"
+                                       FontFamily="Roboto" FontSize="13"
+                                       TextColor="#777"
+                                       HorizontalTextAlignment="Center"
+                                       VerticalOptions="Center"/>
+                                <Label Grid.Column="1"
+                                       Text="{Binding Operation}"
+                                       FontFamily="Roboto" FontSize="13"
+                                       TextColor="Black"
+                                       VerticalOptions="Center"/>
+                                <Label Grid.Column="2"
+                                       Text="{Binding NameTable}"
+                                       FontFamily="Roboto" FontSize="13"
+                                       TextColor="#5A7A2E"
+                                       VerticalOptions="Center"/>
+                                <Label Grid.Column="3"
+                                       Text="{Binding UserLogin}"
+                                       FontFamily="Roboto" FontSize="13"
+                                       TextColor="#555"
+                                       VerticalOptions="Center"/>
+                                <Label Grid.Column="4"
+                                       Text="{Binding DateOperation}"
+                                       FontFamily="Roboto" FontSize="12"
+                                       TextColor="#777"
+                                       WidthRequest="160"
+                                       HorizontalTextAlignment="End"
+                                       VerticalOptions="Center"/>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <Label x:Name="EmptyLogsLabel"
+                       Text="Логи отсутствуют"
+                       FontFamily="Roboto" FontSize="16"
+                       TextColor="#777" IsVisible="False"
+                       HorizontalOptions="Center"
+                       Margin="0, 10"/>
+
+                <!-- Вагинация логов -->
+                <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                    <Button Text="◀ Назад"
+                            FontFamily="Roboto"
+                            BackgroundColor="#8AA55A"
+                            TextColor="White"
+                            CornerRadius="20"
+                            HeightRequest="36"
+                            WidthRequest="120"
+                            Clicked="OnLogsPrevPageClicked"/>
+                    <Label x:Name="LogsPageLabel"
+                           Text="Страница 1"
+                           FontFamily="Roboto" FontSize="14"
+                           TextColor="Black"
+                           VerticalOptions="Center"/>
+                    <Button Text="Вперёд ▶"
+                            FontFamily="Roboto"
+                            BackgroundColor="#8AA55A"
+                            TextColor="White"
+                            CornerRadius="20"
+                            HeightRequest="36"
+                            WidthRequest="120"
+                            Clicked="OnLogsNextPageClicked"/>
+                </HorizontalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

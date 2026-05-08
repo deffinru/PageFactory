@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PageFactory.FavoritesPage"
+             MinimumHeightRequest="856"
+             MinimumWidthRequest="923"
+             xmlns:local="clr-namespace:PageFactory">
+
+    <Grid RowDefinitions="Auto, *">
+
+        <!-- Фон -->
+        <Grid Grid.RowSpan="2">
+            <Image Source="welcome.jpg" Aspect="AspectFill"
+                   HorizontalOptions="Start" WidthRequest="160"/>
+            <Image Source="welcome.jpg" Aspect="AspectFill"
+                   HorizontalOptions="End" WidthRequest="160"/>
+            <BoxView BackgroundColor="#F0F5E8"
+                     HorizontalOptions="Fill"
+                     VerticalOptions="Fill"
+                     Margin="160, 0"/>
+        </Grid>
+
+        <!-- Верхняя панель -->
+        <BoxView Grid.Row="0" BackgroundColor="#8AA55A" HeightRequest="50"/>
+        <Grid Grid.Row="0"
+              ColumnDefinitions="Auto, *, Auto, Auto, Auto, Auto, Auto"
+              Padding="10, 0" HeightRequest="50">
+
+            <Label Grid.Column="0" Text="Фабрика страниц"
+                   FontFamily="Roboto" FontAttributes="Bold"
+                   FontSize="18" TextColor="White"
+                   VerticalOptions="Center"/>
+
+            <Label Grid.Column="2" Text="Каталог"
+                   FontFamily="Roboto" FontSize="16"
+                   TextColor="White" VerticalOptions="Center"
+                   Margin="0, 0, 15, 0">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnCatalogTapped"/>
+                </Label.GestureRecognizers>
+            </Label>
+
+            <Label Grid.Column="3" Text="🛒" FontSize="24"
+                    VerticalOptions="Center" Margin="0, 0, 15, 0">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnCartTapped"/>
+                </Label.GestureRecognizers>
+            </Label>
+
+            <Label Grid.Column="4" Text="❤️" FontSize="24"
+                   VerticalOptions="Center" Margin="0, 0, 15, 0"/>
+
+            <Label Grid.Column="5" Text="👤" FontSize="24"
+                   VerticalOptions="Center">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnProfileTapped"/>
+                </Label.GestureRecognizers>
+            </Label>
+
+            <!-- Кнопка админа — только для администратора -->
+            <Label Grid.Column="6"
+                   Text="⚙️"
+                   FontSize="24"
+                   VerticalOptions="Center"
+                   Margin="10, 0, 0, 0"
+                   IsVisible="{x:Static local:AppSession.IsAdmin}">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnAdminTapped"/>
+                </Label.GestureRecognizers>
+            </Label>
+        </Grid>
+
+        <!-- Контент -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="170, 20">
+
+                <Label Text="Избранное"
+               FontFamily="Roboto" FontAttributes="Bold"
+               FontSize="28" Margin="0, 20, 0, 15"
+               TextColor="Black"/>
+
+                <!-- Пусто -->
+                <Label x:Name="EmptyLabel"
+               Text="Вы ещё не добавили книги в избранное"
+               FontFamily="Roboto" FontSize="16"
+               TextColor="#777" IsVisible="False"
+               Margin="0, 20"/>
+
+                <CollectionView x:Name="FavoritesCollection"
+                        ItemsLayout="VerticalGrid, 4"
+                        SelectionMode="None"
+                        Margin="0, 0, 0, 20">
+
+                    <!-- Добавляем отступы между элементами сетки -->
+                    <CollectionView.ItemsLayout>
+                        <GridItemsLayout Orientation="Vertical"
+                                 Span="4"
+                                 VerticalItemSpacing="15"
+                                 HorizontalItemSpacing="15"/>
+                    </CollectionView.ItemsLayout>
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <VerticalStackLayout Spacing="4"
+                                         WidthRequest="160"
+                                         Margin="0">
+                                <!-- Убираем внешний отступ, так как он теперь в ItemsLayout -->
+
+                                <!-- Обложка -->
+                                <Frame CornerRadius="4" Padding="0"
+                               IsClippedToBounds="True"
+                               HeightRequest="220" WidthRequest="160"
+                               BackgroundColor="#D0D0D0">
+                                    <Frame.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnBookTapped"
+                                                      CommandParameter="{Binding .}"/>
+                                    </Frame.GestureRecognizers>
+                                    <Image Source="{Binding CoverUrl}"
+                                   Aspect="AspectFill"
+                                   HeightRequest="220" WidthRequest="160"/>
+                                </Frame>
+
+                                <!-- Название -->
+                                <Label Text="{Binding Title}"
+                               FontFamily="Roboto" FontAttributes="Bold"
+                               FontSize="14" WidthRequest="160"
+                               HeightRequest="40" MaxLines="2"
+                               LineBreakMode="WordWrap"
+                               TextColor="Black">
+                                    <Label.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnBookTapped"
+                                                      CommandParameter="{Binding .}"/>
+                                    </Label.GestureRecognizers>
+                                </Label>
+
+                                <!-- Автор -->
+                                <Label Text="{Binding AuthorName}"
+                               FontFamily="Roboto" FontSize="12"
+                               TextColor="#555" WidthRequest="160"
+                               HeightRequest="20"/>
+
+                                <!-- Цена -->
+                                <Label FontFamily="Roboto" FontSize="13"
+                               FontAttributes="Bold" TextColor="Black"
+                               WidthRequest="160" HeightRequest="20">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding Price}"/>
+                                            <Span Text=" ₽"/>
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+
+                                <!-- Кнопки -->
+                                <Grid ColumnDefinitions="*, Auto" WidthRequest="160">
+                                    <Button Grid.Column="0"
+                                    Text="В корзину"
+                                    FontFamily="Roboto"
+                                    BackgroundColor="#8AA55A"
+                                    TextColor="White"
+                                    CornerRadius="20"
+                                    HeightRequest="36"
+                                    FontSize="12"
+                                    CommandParameter="{Binding .}"
+                                    Clicked="OnAddToCartClicked"/>
+                                    <Label Grid.Column="1"
+                                   Text="❤️" FontSize="22"
+                                   VerticalOptions="Center"
+                                   Margin="6, 0, 0, 0">
+                                        <Label.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="OnRemoveFavoriteTapped"
+                                                          CommandParameter="{Binding .}"/>
+                                        </Label.GestureRecognizers>
+                                    </Label>
+                                </Grid>
+
+                            </VerticalStackLayout>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

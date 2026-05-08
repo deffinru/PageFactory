@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PageFactory.BookPage"
+             MinimumHeightRequest="856"
+             MinimumWidthRequest="923"
+             xmlns:local="clr-namespace:PageFactory">
+
+    <Grid RowDefinitions="Auto, *">
+
+        <!-- Фон -->
+        <Grid Grid.RowSpan="2">
+            <Image Source="welcome.jpg" Aspect="AspectFill"
+                   HorizontalOptions="Start" WidthRequest="160"/>
+            <Image Source="welcome.jpg" Aspect="AspectFill"
+                   HorizontalOptions="End" WidthRequest="160"/>
+            <BoxView BackgroundColor="#F0F5E8"
+                     HorizontalOptions="Fill"
+                     VerticalOptions="Fill"
+                     Margin="160, 0"/>
+        </Grid>
+
+        <!-- Верхняя панель -->
+        <BoxView Grid.Row="0" BackgroundColor="#8AA55A" HeightRequest="50"/>
+        <Grid Grid.Row="0"
+              ColumnDefinitions="Auto, *, Auto, Auto, Auto, Auto, Auto"
+              Padding="10, 0" HeightRequest="50">
+
+            <Label Grid.Column="0" Text="Фабрика страниц"
+                   FontFamily="Roboto" FontAttributes="Bold"
+                   FontSize="18" TextColor="White"
+                   VerticalOptions="Center"/>
+
+            <Label Grid.Column="2" Text="Каталог"
+                   FontFamily="Roboto" FontSize="16"
+                   TextColor="White" VerticalOptions="Center"
+                   Margin="0, 0, 15, 0">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnCatalogTapped"/>
+                </Label.GestureRecognizers>
+            </Label>
+
+            <Label Grid.Column="3" Text="🛒" FontSize="24"
+                   VerticalOptions="Center" Margin="0, 0, 15, 0">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnCartTapped"/>
+                </Label.GestureRecognizers>
+            </Label>
+
+            <Label Grid.Column="4" Text="🤍" FontSize="24"
+                    VerticalOptions="Center" Margin="0, 0, 15, 0">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnFavoritesPageTapped"/>
+                </Label.GestureRecognizers>
+            </Label>
+
+            <Label Grid.Column="5" Text="👤" FontSize="24"
+                    VerticalOptions="Center">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnProfileTapped"/>
+                </Label.GestureRecognizers>
+            </Label>
+
+            <!-- Кнопка админа — только для администратора -->
+            <Label Grid.Column="6"
+                   Text="⚙️"
+                   FontSize="24"
+                   VerticalOptions="Center"
+                   Margin="10, 0, 0, 0"
+                   IsVisible="{x:Static local:AppSession.IsAdmin}">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnAdminTapped"/>
+                </Label.GestureRecognizers>
+            </Label>
+        </Grid>
+
+        <!-- Контент -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="300, 40, 100, 40">
+
+                <!-- Название -->
+                <Label x:Name="TitleLabel"
+               FontFamily="Roboto" FontAttributes="Bold"
+               FontSize="32" TextDecorations="Underline"
+               TextColor="Black"/>
+
+                <!-- Автор -->
+                <Label x:Name="AuthorLabel"
+               FontFamily="Roboto" FontSize="18"
+               TextColor="Black" Margin="0, 0, 0, 15"/>
+
+                <!-- Обложка + Аннотация -->
+                <Grid ColumnDefinitions="Auto, *" ColumnSpacing="40">
+
+                    <!-- Обложка -->
+                    <Frame Grid.Column="0" CornerRadius="4" Padding="0"
+                   IsClippedToBounds="True"
+                   HeightRequest="380" WidthRequest="260"
+                   BackgroundColor="#D0D0D0"
+                   VerticalOptions="Start">
+                        <Image x:Name="CoverImage"
+                       Aspect="AspectFill"
+                       HeightRequest="380" WidthRequest="260"/>
+                    </Frame>
+
+                    <!-- Аннотация -->
+                    <VerticalStackLayout Grid.Column="1" Spacing="20" Margin="0, 0, 200, 0">
+
+                        <Label Text="Аннотация"
+                       FontFamily="Roboto" FontAttributes="Bold"
+                       FontSize="20" TextColor="Black"/>
+
+                        <Label x:Name="AnnotationLabel"
+                       FontFamily="Roboto" FontSize="16"
+                       TextColor="Black" LineBreakMode="WordWrap"/>
+
+                        <Label FontFamily="Roboto" FontSize="16" TextColor="Black">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="Издательство: " FontAttributes="Bold"/>
+                                    <Span x:Name="PublisherSpan"/>
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+
+                        <Label FontFamily="Roboto" FontSize="16" TextColor="Black">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="Жанр: " FontAttributes="Bold"/>
+                                    <Span x:Name="GenreSpan"/>
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+
+                        <Label FontFamily="Roboto" FontSize="16" TextColor="Black">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="Год издания: " FontAttributes="Bold"/>
+                                    <Span x:Name="YearSpan"/>
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+
+                        <Label FontFamily="Roboto" FontSize="16" TextColor="Black">
+                            <Label.FormattedText>
+                                <FormattedString>
+                                    <Span Text="Код: " FontAttributes="Bold"/>
+                                    <Span x:Name="IsbnSpan"/>
+                                </FormattedString>
+                            </Label.FormattedText>
+                        </Label>
+
+                        <!-- Цена и кнопки -->
+                        <Label x:Name="PriceLabel"
+                       FontFamily="Roboto" FontAttributes="Bold"
+                       FontSize="28" Margin="0, 10, 0, 0"
+                       TextColor="Black"/>
+
+                        <HorizontalStackLayout Spacing="15">
+                            <Button Text="В корзину"
+                            FontFamily="Roboto"
+                            BackgroundColor="#8AA55A"
+                            TextColor="White"
+                            CornerRadius="20"
+                            HeightRequest="44"
+                            WidthRequest="160"
+                            Clicked="OnAddToCartClicked"/>
+
+                            <Label Text="🤍" FontSize="32" VerticalOptions="Center">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnFavoriteTapped"/>
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </HorizontalStackLayout>
+
+                    </VerticalStackLayout>
+                </Grid>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+    </Grid>
+</ContentPage>
